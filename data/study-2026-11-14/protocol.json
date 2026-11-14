@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-14",
+  "timezone": "Asia/Tokyo",
+  "provider": "Tuzi",
+  "requested_reference_model": "deepseek-v4.1-flash-1017",
+  "requested_substitute_model": "qwen-plus",
+  "evidence_kind": "controlled_faults_on_hosted_responses",
+  "underlying_model_identity": "not_independently_authenticated",
+  "bundle": 13,
+  "parameters": {
+    "max_tokens": 256,
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    }
+  },
+  "reference_seed": 2026111505,
+  "reference_counts": {
+    "short": 512,
+    "long": 64
+  },
+  "calibration_delta_per_family": 0.001,
+  "margin": 0.02,
+  "short_looks": [
+    [
+      8,
+      0.0002
+    ],
+    [
+      16,
+      0.0003
+    ],
+    [
+      32,
+      0.0005
+    ],
+    [
+      64,
+      0.003
+    ]
+  ],
+  "long_looks": [
+    [
+      4,
+      0.004
+    ]
+  ],
+  "alpha_per_audit": 0.01,
+  "schedule": [
+    {
+      "id": "trial_00",
+      "condition": "normal",
+      "repeat": 8
+    },
+    {
+      "id": "trial_01",
+      "condition": "drop20",
+      "repeat": 0
+    },
+    {
+      "id": "trial_02",
+      "condition": "normal",
+      "repeat": 7
+    },
+    {
+      "id": "trial_03",
+      "condition": "tail32000",
+      "repeat": 1
+    },
+    {
+      "id": "trial_04",
+      "condition": "normal",
+      "repeat": 1
+    },
+    {
+      "id": "trial_05",
+      "condition": "normal",
+      "repeat": 0
+    },
+    {
+      "id": "trial_06",
+      "condition": "drop20",
+      "repeat": 2
+    },
+    {
+      "id": "trial_07",
+      "condition": "swap",
+      "repeat": 0
+    },
+    {
+      "id": "trial_08",
+      "condition": "drop20",
+      "repeat": 1
+    },
+    {
+      "id": "trial_09",
+      "condition": "mix20",
+      "repeat": 1
+    },
+    {
+      "id": "trial_10",
+      "condition": "normal",
+      "repeat": 4
+    },
+    {
+      "id": "trial_11",
+      "condition": "normal",
+      "repeat": 6
+    },
+    {
+      "id": "trial_12",
+      "condition": "normal",
+      "repeat": 5
+    },
+    {
+      "id": "trial_13",
+      "condition": "normal",
+      "repeat": 2
+    },
+    {
+      "id": "trial_14",
+      "condition": "tail32000",
+      "repeat": 0
+    },
+    {
+      "id": "trial_15",
+      "condition": "swap",
+      "repeat": 1
+    },
+    {
+      "id": "trial_16",
+      "condition": "normal",
+      "repeat": 3
+    },
+    {
+      "id": "trial_17",
+      "condition": "mix20",
+      "repeat": 0
+    },
+    {
+      "id": "trial_18",
+      "condition": "normal",
+      "repeat": 9
+    },
+    {
+      "id": "trial_19",
+      "condition": "mix20",
+      "repeat": 2
+    },
+    {
+      "id": "trial_20",
+      "condition": "swap",
+      "repeat": 2
+    },
+    {
+      "id": "trial_21",
+      "condition": "tail32000",
+      "repeat": 2
+    }
+  ],
+  "interventions": {
+    "swap": "All requests use the substitute identifier.",
+    "mix20": "Independent 20% per-request probability of using the substitute identifier.",
+    "drop20": "Independent 20% per-request probability of deleting the first half of user text longer than 200 characters.",
+    "tail32000": "Retain only the final 32000 characters of longer user text."
+  },
+  "baseline_versions": {
+    "kbf": "6b4c403def2498cb92b7bd51ad958ddee5b3d06f",
+    "relaycheck": "43d9294e2a121dbbbc0a145220c016dda9d26ae4"
+  },
+  "baseline_configuration": {
+    "kbf_candidates": 363,
+    "kbf_reference_probes": 298,
+    "kbf_native_alpha": 0.05,
+    "relaycheck_probes": 23,
+    "relaycheck_reference_samples": 40,
+    "relaycheck_audit_samples": 8,
+    "relaycheck_native_audit_default": 24,
+    "relaycheck_native_fail_p": 0.001
+  },
+  "implementation_note": "Collected with research implementation v4.1. The standalone package preserves the task generator and scoring rules; packaging and transport changes are not a new benchmark."
+}

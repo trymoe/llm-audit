@@ -1,0 +1,13 @@
+{
+  "reference": {
+    "base_url": "https://api.example.com/v1",
+    "model": "your-reference-model",
+    "api_key_env": "AUDIT_REFERENCE_KEY"
+  },
+  "seed": 2026111401,
+  "bundle": 13,
+  "calibration_counts": {"short": 512, "long": 64},
+  "parameters": {"max_tokens": 256, "temperature": 0},
+  "concurrency": 8,
+  "max_requests": 576
+}

@@ -1,0 +1,30 @@
+{
+  "export_kind": "selected_fields_from_completed_research",
+  "raw_gateway_logs_included": false,
+  "original_gateway_sha256": "dc4a2b4b1ca5d2f85e08942d2b66e7cce703e157185073997288ecdc1b6c394b",
+  "original_summary_sha256": "4b6d7de4af51f22d87caa3bdd77d01e2720c4482f36d77e42eb0e37a1134e031",
+  "original_verification_sha256": "dcbdc45ce5c3cd8d541fb301c09df0a9e0d56d4647d0f9557104f94c35fa820e",
+  "original_verification": {
+    "calibrated_audits": 22,
+    "kbf_audits": 22,
+    "relaycheck_audits": 22,
+    "gateway_calls": 8163,
+    "all_passed": true
+  },
+  "public_verification_scope": [
+    "Regenerate each included synthetic prompt and its expected answer.",
+    "Rescore all 1840 reference and candidate observations.",
+    "Recompute candidate calibration, stopping decisions, token totals and error sensitivity.",
+    "Check that candidate aggregates match the published summary."
+  ],
+  "not_publicly_replayed": [
+    "Native KBF/relaycheck scores and raw gateway interventions: only aggregates and original artifact digests are included."
+  ],
+  "removed_fields": [
+    "Endpoint URLs and local paths",
+    "Transport and database configuration",
+    "Request identifiers, timing and provider error details",
+    "Infrastructure source snapshots"
+  ],
+  "source_documents_are_not_bundled": true
+}

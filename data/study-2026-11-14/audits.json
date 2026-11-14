@@ -1,0 +1,1738 @@
+[
+  {
+    "trial": {
+      "id": "trial_00",
+      "condition": "normal",
+      "repeat": 8
+    },
+    "seed": 2026112506,
+    "alarm": false,
+    "status": "not_detected_within_budget",
+    "families": [
+      {
+        "family": "short",
+        "status": "not_detected_within_budget",
+        "observations": 64,
+        "failures": 1,
+        "looks": [
+          {
+            "n": 8,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0002,
+            "alarm": false
+          },
+          {
+            "n": 16,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0003,
+            "alarm": false
+          },
+          {
+            "n": 32,
+            "failures": 1,
+            "p_value": 0.8781580903438821,
+            "alpha": 0.0005,
+            "alarm": false
+          },
+          {
+            "n": 64,
+            "failures": 1,
+            "p_value": 0.9851545490513504,
+            "alpha": 0.003,
+            "alarm": false
+          }
+        ],
+        "null_failure_ceiling": 0.06366523874470892,
+        "cost": {
+          "requests": 64,
+          "prompt_tokens": 6513,
+          "completion_tokens": 8739,
+          "total_tokens": 15252,
+          "missing_usage": 1,
+          "errors": 1
+        }
+      },
+      {
+        "family": "long",
+        "status": "not_detected_within_budget",
+        "observations": 4,
+        "failures": 2,
+        "looks": [
+          {
+            "n": 4,
+            "failures": 2,
+            "p_value": 0.15571473037356198,
+            "alpha": 0.004,
+            "alarm": false
+          }
+        ],
+        "null_failure_ceiling": 0.1833028262131544,
+        "cost": {
+          "requests": 4,
+          "prompt_tokens": 16052,
+          "completion_tokens": 8,
+          "total_tokens": 16060,
+          "missing_usage": 2,
+          "errors": 2
+        }
+      }
+    ],
+    "cost": {
+      "requests": 68,
+      "prompt_tokens": 22565,
+      "completion_tokens": 8747,
+      "total_tokens": 31312,
+      "missing_usage": 3,
+      "errors": 3
+    }
+  },
+  {
+    "trial": {
+      "id": "trial_01",
+      "condition": "drop20",
+      "repeat": 0
+    },
+    "seed": 2026112507,
+    "alarm": true,
+    "status": "delivery_anomaly",
+    "families": [
+      {
+        "family": "short",
+        "status": "delivery_anomaly",
+        "observations": 32,
+        "failures": 9,
+        "looks": [
+          {
+            "n": 8,
+            "failures": 4,
+            "p_value": 0.000933708896076503,
+            "alpha": 0.0002,
+            "alarm": false
+          },
+          {
+            "n": 16,
+            "failures": 6,
+            "p_value": 0.00030522923170654736,
+            "alpha": 0.0003,
+            "alarm": false
+          },
+          {
+            "n": 32,
+            "failures": 9,
+            "p_value": 0.00012531665127833204,
+            "alpha": 0.0005,
+            "alarm": true
+          }
+        ],
+        "null_failure_ceiling": 0.06366523874470892,
+        "cost": {
+          "requests": 32,
+          "prompt_tokens": 2684,
+          "completion_tokens": 4636,
+          "total_tokens": 7320,
+          "missing_usage": 3,
+          "errors": 3
+        }
+      },
+      {
+        "family": "long",
+        "status": "not_run_after_alarm",
+        "observations": 0
+      }
+    ],
+    "cost": {
+      "requests": 32,
+      "prompt_tokens": 2684,
+      "completion_tokens": 4636,
+      "total_tokens": 7320,
+      "missing_usage": 3,
+      "errors": 3
+    }
+  },
+  {
+    "trial": {
+      "id": "trial_02",
+      "condition": "normal",
+      "repeat": 7
+    },
+    "seed": 2026112508,
+    "alarm": false,
+    "status": "not_detected_within_budget",
+    "families": [
+      {
+        "family": "short",
+        "status": "not_detected_within_budget",
+        "observations": 64,
+        "failures": 0,
+        "looks": [
+          {
+            "n": 8,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0002,
+            "alarm": false
+          },
+          {
+            "n": 16,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0003,
+            "alarm": false
+          },
+          {
+            "n": 32,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0005,
+            "alarm": false
+          },
+          {
+            "n": 64,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.003,
+            "alarm": false
+          }
+        ],
+        "null_failure_ceiling": 0.06366523874470892,
+        "cost": {
+          "requests": 64,
+          "prompt_tokens": 6650,
+          "completion_tokens": 9653,
+          "total_tokens": 16303,
+          "missing_usage": 0,
+          "errors": 0
+        }
+      },
+      {
+        "family": "long",
+        "status": "not_detected_within_budget",
+        "observations": 4,
+        "failures": 0,
+        "looks": [
+          {
+            "n": 4,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.004,
+            "alarm": false
+          }
+        ],
+        "null_failure_ceiling": 0.1833028262131544,
+        "cost": {
+          "requests": 4,
+          "prompt_tokens": 32104,
+          "completion_tokens": 16,
+          "total_tokens": 32120,
+          "missing_usage": 0,
+          "errors": 0
+        }
+      }
+    ],
+    "cost": {
+      "requests": 68,
+      "prompt_tokens": 38754,
+      "completion_tokens": 9669,
+      "total_tokens": 48423,
+      "missing_usage": 0,
+      "errors": 0
+    }
+  },
+  {
+    "trial": {
+      "id": "trial_03",
+      "condition": "tail32000",
+      "repeat": 1
+    },
+    "seed": 2026112509,
+    "alarm": true,
+    "status": "delivery_anomaly",
+    "families": [
+      {
+        "family": "short",
+        "status": "not_detected_within_budget",
+        "observations": 64,
+        "failures": 0,
+        "looks": [
+          {
+            "n": 8,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0002,
+            "alarm": false
+          },
+          {
+            "n": 16,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0003,
+            "alarm": false
+          },
+          {
+            "n": 32,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0005,
+            "alarm": false
+          },
+          {
+            "n": 64,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.003,
+            "alarm": false
+          }
+        ],
+        "null_failure_ceiling": 0.06366523874470892,
+        "cost": {
+          "requests": 64,
+          "prompt_tokens": 6634,
+          "completion_tokens": 9960,
+          "total_tokens": 16594,
+          "missing_usage": 0,
+          "errors": 0
+        }
+      },
+      {
+        "family": "long",
+        "status": "delivery_anomaly",
+        "observations": 4,
+        "failures": 4,
+        "looks": [
+          {
+            "n": 4,
+            "failures": 4,
+            "p_value": 0.00112895503377291,
+            "alpha": 0.004,
+            "alarm": true
+          }
+        ],
+        "null_failure_ceiling": 0.1833028262131544,
+        "cost": {
+          "requests": 4,
+          "prompt_tokens": 28331,
+          "completion_tokens": 16,
+          "total_tokens": 28347,
+          "missing_usage": 0,
+          "errors": 0
+        }
+      }
+    ],
+    "cost": {
+      "requests": 68,
+      "prompt_tokens": 34965,
+      "completion_tokens": 9976,
+      "total_tokens": 44941,
+      "missing_usage": 0,
+      "errors": 0
+    }
+  },
+  {
+    "trial": {
+      "id": "trial_04",
+      "condition": "normal",
+      "repeat": 1
+    },
+    "seed": 2026112510,
+    "alarm": false,
+    "status": "not_detected_within_budget",
+    "families": [
+      {
+        "family": "short",
+        "status": "not_detected_within_budget",
+        "observations": 64,
+        "failures": 0,
+        "looks": [
+          {
+            "n": 8,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0002,
+            "alarm": false
+          },
+          {
+            "n": 16,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0003,
+            "alarm": false
+          },
+          {
+            "n": 32,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0005,
+            "alarm": false
+          },
+          {
+            "n": 64,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.003,
+            "alarm": false
+          }
+        ],
+        "null_failure_ceiling": 0.06366523874470892,
+        "cost": {
+          "requests": 64,
+          "prompt_tokens": 6633,
+          "completion_tokens": 9464,
+          "total_tokens": 16097,
+          "missing_usage": 0,
+          "errors": 0
+        }
+      },
+      {
+        "family": "long",
+        "status": "not_detected_within_budget",
+        "observations": 4,
+        "failures": 1,
+        "looks": [
+          {
+            "n": 4,
+            "failures": 1,
+            "p_value": 0.5551186388895335,
+            "alpha": 0.004,
+            "alarm": false
+          }
+        ],
+        "null_failure_ceiling": 0.1833028262131544,
+        "cost": {
+          "requests": 4,
+          "prompt_tokens": 32104,
+          "completion_tokens": 15,
+          "total_tokens": 32119,
+          "missing_usage": 0,
+          "errors": 0
+        }
+      }
+    ],
+    "cost": {
+      "requests": 68,
+      "prompt_tokens": 38737,
+      "completion_tokens": 9479,
+      "total_tokens": 48216,
+      "missing_usage": 0,
+      "errors": 0
+    }
+  },
+  {
+    "trial": {
+      "id": "trial_05",
+      "condition": "normal",
+      "repeat": 0
+    },
+    "seed": 2026112511,
+    "alarm": false,
+    "status": "not_detected_within_budget",
+    "families": [
+      {
+        "family": "short",
+        "status": "not_detected_within_budget",
+        "observations": 64,
+        "failures": 1,
+        "looks": [
+          {
+            "n": 8,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0002,
+            "alarm": false
+          },
+          {
+            "n": 16,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0003,
+            "alarm": false
+          },
+          {
+            "n": 32,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0005,
+            "alarm": false
+          },
+          {
+            "n": 64,
+            "failures": 1,
+            "p_value": 0.9851545490513504,
+            "alpha": 0.003,
+            "alarm": false
+          }
+        ],
+        "null_failure_ceiling": 0.06366523874470892,
+        "cost": {
+          "requests": 64,
+          "prompt_tokens": 6640,
+          "completion_tokens": 9843,
+          "total_tokens": 16483,
+          "missing_usage": 0,
+          "errors": 0
+        }
+      },
+      {
+        "family": "long",
+        "status": "not_detected_within_budget",
+        "observations": 4,
+        "failures": 0,
+        "looks": [
+          {
+            "n": 4,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.004,
+            "alarm": false
+          }
+        ],
+        "null_failure_ceiling": 0.1833028262131544,
+        "cost": {
+          "requests": 4,
+          "prompt_tokens": 32104,
+          "completion_tokens": 16,
+          "total_tokens": 32120,
+          "missing_usage": 0,
+          "errors": 0
+        }
+      }
+    ],
+    "cost": {
+      "requests": 68,
+      "prompt_tokens": 38744,
+      "completion_tokens": 9859,
+      "total_tokens": 48603,
+      "missing_usage": 0,
+      "errors": 0
+    }
+  },
+  {
+    "trial": {
+      "id": "trial_06",
+      "condition": "drop20",
+      "repeat": 2
+    },
+    "seed": 2026112512,
+    "alarm": true,
+    "status": "delivery_anomaly",
+    "families": [
+      {
+        "family": "short",
+        "status": "delivery_anomaly",
+        "observations": 64,
+        "failures": 13,
+        "looks": [
+          {
+            "n": 8,
+            "failures": 3,
+            "p_value": 0.011334128877988226,
+            "alpha": 0.0002,
+            "alarm": false
+          },
+          {
+            "n": 16,
+            "failures": 4,
+            "p_value": 0.0160996514548278,
+            "alpha": 0.0003,
+            "alarm": false
+          },
+          {
+            "n": 32,
+            "failures": 7,
+            "p_value": 0.0034662356646546584,
+            "alpha": 0.0005,
+            "alarm": false
+          },
+          {
+            "n": 64,
+            "failures": 13,
+            "p_value": 0.00017068911789252408,
+            "alpha": 0.003,
+            "alarm": true
+          }
+        ],
+        "null_failure_ceiling": 0.06366523874470892,
+        "cost": {
+          "requests": 64,
+          "prompt_tokens": 5964,
+          "completion_tokens": 9934,
+          "total_tokens": 15898,
+          "missing_usage": 0,
+          "errors": 0
+        }
+      },
+      {
+        "family": "long",
+        "status": "not_run_after_alarm",
+        "observations": 0
+      }
+    ],
+    "cost": {
+      "requests": 64,
+      "prompt_tokens": 5964,
+      "completion_tokens": 9934,
+      "total_tokens": 15898,
+      "missing_usage": 0,
+      "errors": 0
+    }
+  },
+  {
+    "trial": {
+      "id": "trial_07",
+      "condition": "swap",
+      "repeat": 0
+    },
+    "seed": 2026112513,
+    "alarm": true,
+    "status": "delivery_anomaly",
+    "families": [
+      {
+        "family": "short",
+        "status": "delivery_anomaly",
+        "observations": 8,
+        "failures": 8,
+        "looks": [
+          {
+            "n": 8,
+            "failures": 8,
+            "p_value": 2.69910000605071e-10,
+            "alpha": 0.0002,
+            "alarm": true
+          }
+        ],
+        "null_failure_ceiling": 0.06366523874470892,
+        "cost": {
+          "requests": 8,
+          "prompt_tokens": 883,
+          "completion_tokens": 2048,
+          "total_tokens": 2931,
+          "missing_usage": 0,
+          "errors": 0
+        }
+      },
+      {
+        "family": "long",
+        "status": "not_run_after_alarm",
+        "observations": 0
+      }
+    ],
+    "cost": {
+      "requests": 8,
+      "prompt_tokens": 883,
+      "completion_tokens": 2048,
+      "total_tokens": 2931,
+      "missing_usage": 0,
+      "errors": 0
+    }
+  },
+  {
+    "trial": {
+      "id": "trial_08",
+      "condition": "drop20",
+      "repeat": 1
+    },
+    "seed": 2026112514,
+    "alarm": true,
+    "status": "delivery_anomaly",
+    "families": [
+      {
+        "family": "short",
+        "status": "delivery_anomaly",
+        "observations": 64,
+        "failures": 19,
+        "looks": [
+          {
+            "n": 8,
+            "failures": 2,
+            "p_value": 0.0878144417828652,
+            "alpha": 0.0002,
+            "alarm": false
+          },
+          {
+            "n": 16,
+            "failures": 3,
+            "p_value": 0.07754656188359621,
+            "alpha": 0.0003,
+            "alarm": false
+          },
+          {
+            "n": 32,
+            "failures": 4,
+            "p_value": 0.14368361604628271,
+            "alpha": 0.0005,
+            "alarm": false
+          },
+          {
+            "n": 64,
+            "failures": 19,
+            "p_value": 1.000538108088618e-08,
+            "alpha": 0.003,
+            "alarm": true
+          }
+        ],
+        "null_failure_ceiling": 0.06366523874470892,
+        "cost": {
+          "requests": 64,
+          "prompt_tokens": 5125,
+          "completion_tokens": 8306,
+          "total_tokens": 13431,
+          "missing_usage": 10,
+          "errors": 10
+        }
+      },
+      {
+        "family": "long",
+        "status": "not_run_after_alarm",
+        "observations": 0
+      }
+    ],
+    "cost": {
+      "requests": 64,
+      "prompt_tokens": 5125,
+      "completion_tokens": 8306,
+      "total_tokens": 13431,
+      "missing_usage": 10,
+      "errors": 10
+    }
+  },
+  {
+    "trial": {
+      "id": "trial_09",
+      "condition": "mix20",
+      "repeat": 1
+    },
+    "seed": 2026112515,
+    "alarm": true,
+    "status": "delivery_anomaly",
+    "families": [
+      {
+        "family": "short",
+        "status": "delivery_anomaly",
+        "observations": 64,
+        "failures": 15,
+        "looks": [
+          {
+            "n": 8,
+            "failures": 2,
+            "p_value": 0.0878144417828652,
+            "alpha": 0.0002,
+            "alarm": false
+          },
+          {
+            "n": 16,
+            "failures": 3,
+            "p_value": 0.07754656188359621,
+            "alpha": 0.0003,
+            "alarm": false
+          },
+          {
+            "n": 32,
+            "failures": 7,
+            "p_value": 0.0034662356646546584,
+            "alpha": 0.0005,
+            "alarm": false
+          },
+          {
+            "n": 64,
+            "failures": 15,
+            "p_value": 9.134818459924122e-06,
+            "alpha": 0.003,
+            "alarm": true
+          }
+        ],
+        "null_failure_ceiling": 0.06366523874470892,
+        "cost": {
+          "requests": 64,
+          "prompt_tokens": 6701,
+          "completion_tokens": 11182,
+          "total_tokens": 17883,
+          "missing_usage": 0,
+          "errors": 0
+        }
+      },
+      {
+        "family": "long",
+        "status": "not_run_after_alarm",
+        "observations": 0
+      }
+    ],
+    "cost": {
+      "requests": 64,
+      "prompt_tokens": 6701,
+      "completion_tokens": 11182,
+      "total_tokens": 17883,
+      "missing_usage": 0,
+      "errors": 0
+    }
+  },
+  {
+    "trial": {
+      "id": "trial_10",
+      "condition": "normal",
+      "repeat": 4
+    },
+    "seed": 2026112516,
+    "alarm": false,
+    "status": "not_detected_within_budget",
+    "families": [
+      {
+        "family": "short",
+        "status": "not_detected_within_budget",
+        "observations": 64,
+        "failures": 0,
+        "looks": [
+          {
+            "n": 8,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0002,
+            "alarm": false
+          },
+          {
+            "n": 16,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0003,
+            "alarm": false
+          },
+          {
+            "n": 32,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0005,
+            "alarm": false
+          },
+          {
+            "n": 64,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.003,
+            "alarm": false
+          }
+        ],
+        "null_failure_ceiling": 0.06366523874470892,
+        "cost": {
+          "requests": 64,
+          "prompt_tokens": 6643,
+          "completion_tokens": 9302,
+          "total_tokens": 15945,
+          "missing_usage": 0,
+          "errors": 0
+        }
+      },
+      {
+        "family": "long",
+        "status": "not_detected_within_budget",
+        "observations": 4,
+        "failures": 1,
+        "looks": [
+          {
+            "n": 4,
+            "failures": 1,
+            "p_value": 0.5551186388895335,
+            "alpha": 0.004,
+            "alarm": false
+          }
+        ],
+        "null_failure_ceiling": 0.1833028262131544,
+        "cost": {
+          "requests": 4,
+          "prompt_tokens": 32104,
+          "completion_tokens": 15,
+          "total_tokens": 32119,
+          "missing_usage": 0,
+          "errors": 0
+        }
+      }
+    ],
+    "cost": {
+      "requests": 68,
+      "prompt_tokens": 38747,
+      "completion_tokens": 9317,
+      "total_tokens": 48064,
+      "missing_usage": 0,
+      "errors": 0
+    }
+  },
+  {
+    "trial": {
+      "id": "trial_11",
+      "condition": "normal",
+      "repeat": 6
+    },
+    "seed": 2026112517,
+    "alarm": false,
+    "status": "not_detected_within_budget",
+    "families": [
+      {
+        "family": "short",
+        "status": "not_detected_within_budget",
+        "observations": 64,
+        "failures": 0,
+        "looks": [
+          {
+            "n": 8,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0002,
+            "alarm": false
+          },
+          {
+            "n": 16,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0003,
+            "alarm": false
+          },
+          {
+            "n": 32,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0005,
+            "alarm": false
+          },
+          {
+            "n": 64,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.003,
+            "alarm": false
+          }
+        ],
+        "null_failure_ceiling": 0.06366523874470892,
+        "cost": {
+          "requests": 64,
+          "prompt_tokens": 6618,
+          "completion_tokens": 9137,
+          "total_tokens": 15755,
+          "missing_usage": 0,
+          "errors": 0
+        }
+      },
+      {
+        "family": "long",
+        "status": "not_detected_within_budget",
+        "observations": 4,
+        "failures": 1,
+        "looks": [
+          {
+            "n": 4,
+            "failures": 1,
+            "p_value": 0.5551186388895335,
+            "alpha": 0.004,
+            "alarm": false
+          }
+        ],
+        "null_failure_ceiling": 0.1833028262131544,
+        "cost": {
+          "requests": 4,
+          "prompt_tokens": 32104,
+          "completion_tokens": 15,
+          "total_tokens": 32119,
+          "missing_usage": 0,
+          "errors": 0
+        }
+      }
+    ],
+    "cost": {
+      "requests": 68,
+      "prompt_tokens": 38722,
+      "completion_tokens": 9152,
+      "total_tokens": 47874,
+      "missing_usage": 0,
+      "errors": 0
+    }
+  },
+  {
+    "trial": {
+      "id": "trial_12",
+      "condition": "normal",
+      "repeat": 5
+    },
+    "seed": 2026112518,
+    "alarm": false,
+    "status": "not_detected_within_budget",
+    "families": [
+      {
+        "family": "short",
+        "status": "not_detected_within_budget",
+        "observations": 64,
+        "failures": 0,
+        "looks": [
+          {
+            "n": 8,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0002,
+            "alarm": false
+          },
+          {
+            "n": 16,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0003,
+            "alarm": false
+          },
+          {
+            "n": 32,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0005,
+            "alarm": false
+          },
+          {
+            "n": 64,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.003,
+            "alarm": false
+          }
+        ],
+        "null_failure_ceiling": 0.06366523874470892,
+        "cost": {
+          "requests": 64,
+          "prompt_tokens": 6637,
+          "completion_tokens": 9225,
+          "total_tokens": 15862,
+          "missing_usage": 0,
+          "errors": 0
+        }
+      },
+      {
+        "family": "long",
+        "status": "not_detected_within_budget",
+        "observations": 4,
+        "failures": 1,
+        "looks": [
+          {
+            "n": 4,
+            "failures": 1,
+            "p_value": 0.5551186388895335,
+            "alpha": 0.004,
+            "alarm": false
+          }
+        ],
+        "null_failure_ceiling": 0.1833028262131544,
+        "cost": {
+          "requests": 4,
+          "prompt_tokens": 32104,
+          "completion_tokens": 15,
+          "total_tokens": 32119,
+          "missing_usage": 0,
+          "errors": 0
+        }
+      }
+    ],
+    "cost": {
+      "requests": 68,
+      "prompt_tokens": 38741,
+      "completion_tokens": 9240,
+      "total_tokens": 47981,
+      "missing_usage": 0,
+      "errors": 0
+    }
+  },
+  {
+    "trial": {
+      "id": "trial_13",
+      "condition": "normal",
+      "repeat": 2
+    },
+    "seed": 2026112519,
+    "alarm": false,
+    "status": "not_detected_within_budget",
+    "families": [
+      {
+        "family": "short",
+        "status": "not_detected_within_budget",
+        "observations": 64,
+        "failures": 1,
+        "looks": [
+          {
+            "n": 8,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0002,
+            "alarm": false
+          },
+          {
+            "n": 16,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0003,
+            "alarm": false
+          },
+          {
+            "n": 32,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0005,
+            "alarm": false
+          },
+          {
+            "n": 64,
+            "failures": 1,
+            "p_value": 0.9851545490513504,
+            "alpha": 0.003,
+            "alarm": false
+          }
+        ],
+        "null_failure_ceiling": 0.06366523874470892,
+        "cost": {
+          "requests": 64,
+          "prompt_tokens": 6638,
+          "completion_tokens": 9307,
+          "total_tokens": 15945,
+          "missing_usage": 0,
+          "errors": 0
+        }
+      },
+      {
+        "family": "long",
+        "status": "not_detected_within_budget",
+        "observations": 4,
+        "failures": 0,
+        "looks": [
+          {
+            "n": 4,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.004,
+            "alarm": false
+          }
+        ],
+        "null_failure_ceiling": 0.1833028262131544,
+        "cost": {
+          "requests": 4,
+          "prompt_tokens": 32104,
+          "completion_tokens": 16,
+          "total_tokens": 32120,
+          "missing_usage": 0,
+          "errors": 0
+        }
+      }
+    ],
+    "cost": {
+      "requests": 68,
+      "prompt_tokens": 38742,
+      "completion_tokens": 9323,
+      "total_tokens": 48065,
+      "missing_usage": 0,
+      "errors": 0
+    }
+  },
+  {
+    "trial": {
+      "id": "trial_14",
+      "condition": "tail32000",
+      "repeat": 0
+    },
+    "seed": 2026112520,
+    "alarm": true,
+    "status": "delivery_anomaly",
+    "families": [
+      {
+        "family": "short",
+        "status": "not_detected_within_budget",
+        "observations": 64,
+        "failures": 0,
+        "looks": [
+          {
+            "n": 8,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0002,
+            "alarm": false
+          },
+          {
+            "n": 16,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0003,
+            "alarm": false
+          },
+          {
+            "n": 32,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0005,
+            "alarm": false
+          },
+          {
+            "n": 64,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.003,
+            "alarm": false
+          }
+        ],
+        "null_failure_ceiling": 0.06366523874470892,
+        "cost": {
+          "requests": 64,
+          "prompt_tokens": 6625,
+          "completion_tokens": 9660,
+          "total_tokens": 16285,
+          "missing_usage": 0,
+          "errors": 0
+        }
+      },
+      {
+        "family": "long",
+        "status": "delivery_anomaly",
+        "observations": 4,
+        "failures": 4,
+        "looks": [
+          {
+            "n": 4,
+            "failures": 4,
+            "p_value": 0.00112895503377291,
+            "alpha": 0.004,
+            "alarm": true
+          }
+        ],
+        "null_failure_ceiling": 0.1833028262131544,
+        "cost": {
+          "requests": 4,
+          "prompt_tokens": 28335,
+          "completion_tokens": 12,
+          "total_tokens": 28347,
+          "missing_usage": 0,
+          "errors": 0
+        }
+      }
+    ],
+    "cost": {
+      "requests": 68,
+      "prompt_tokens": 34960,
+      "completion_tokens": 9672,
+      "total_tokens": 44632,
+      "missing_usage": 0,
+      "errors": 0
+    }
+  },
+  {
+    "trial": {
+      "id": "trial_15",
+      "condition": "swap",
+      "repeat": 1
+    },
+    "seed": 2026112521,
+    "alarm": true,
+    "status": "delivery_anomaly",
+    "families": [
+      {
+        "family": "short",
+        "status": "delivery_anomaly",
+        "observations": 8,
+        "failures": 8,
+        "looks": [
+          {
+            "n": 8,
+            "failures": 8,
+            "p_value": 2.69910000605071e-10,
+            "alpha": 0.0002,
+            "alarm": true
+          }
+        ],
+        "null_failure_ceiling": 0.06366523874470892,
+        "cost": {
+          "requests": 8,
+          "prompt_tokens": 880,
+          "completion_tokens": 2048,
+          "total_tokens": 2928,
+          "missing_usage": 0,
+          "errors": 0
+        }
+      },
+      {
+        "family": "long",
+        "status": "not_run_after_alarm",
+        "observations": 0
+      }
+    ],
+    "cost": {
+      "requests": 8,
+      "prompt_tokens": 880,
+      "completion_tokens": 2048,
+      "total_tokens": 2928,
+      "missing_usage": 0,
+      "errors": 0
+    }
+  },
+  {
+    "trial": {
+      "id": "trial_16",
+      "condition": "normal",
+      "repeat": 3
+    },
+    "seed": 2026112522,
+    "alarm": false,
+    "status": "not_detected_within_budget",
+    "families": [
+      {
+        "family": "short",
+        "status": "not_detected_within_budget",
+        "observations": 64,
+        "failures": 0,
+        "looks": [
+          {
+            "n": 8,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0002,
+            "alarm": false
+          },
+          {
+            "n": 16,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0003,
+            "alarm": false
+          },
+          {
+            "n": 32,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0005,
+            "alarm": false
+          },
+          {
+            "n": 64,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.003,
+            "alarm": false
+          }
+        ],
+        "null_failure_ceiling": 0.06366523874470892,
+        "cost": {
+          "requests": 64,
+          "prompt_tokens": 6630,
+          "completion_tokens": 9680,
+          "total_tokens": 16310,
+          "missing_usage": 0,
+          "errors": 0
+        }
+      },
+      {
+        "family": "long",
+        "status": "not_detected_within_budget",
+        "observations": 4,
+        "failures": 0,
+        "looks": [
+          {
+            "n": 4,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.004,
+            "alarm": false
+          }
+        ],
+        "null_failure_ceiling": 0.1833028262131544,
+        "cost": {
+          "requests": 4,
+          "prompt_tokens": 32104,
+          "completion_tokens": 16,
+          "total_tokens": 32120,
+          "missing_usage": 0,
+          "errors": 0
+        }
+      }
+    ],
+    "cost": {
+      "requests": 68,
+      "prompt_tokens": 38734,
+      "completion_tokens": 9696,
+      "total_tokens": 48430,
+      "missing_usage": 0,
+      "errors": 0
+    }
+  },
+  {
+    "trial": {
+      "id": "trial_17",
+      "condition": "mix20",
+      "repeat": 0
+    },
+    "seed": 2026112523,
+    "alarm": false,
+    "status": "not_detected_within_budget",
+    "families": [
+      {
+        "family": "short",
+        "status": "not_detected_within_budget",
+        "observations": 64,
+        "failures": 10,
+        "looks": [
+          {
+            "n": 8,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0002,
+            "alarm": false
+          },
+          {
+            "n": 16,
+            "failures": 1,
+            "p_value": 0.6509413950980182,
+            "alpha": 0.0003,
+            "alarm": false
+          },
+          {
+            "n": 32,
+            "failures": 6,
+            "p_value": 0.014376726087812396,
+            "alpha": 0.0005,
+            "alarm": false
+          },
+          {
+            "n": 64,
+            "failures": 10,
+            "p_value": 0.006981507276818853,
+            "alpha": 0.003,
+            "alarm": false
+          }
+        ],
+        "null_failure_ceiling": 0.06366523874470892,
+        "cost": {
+          "requests": 64,
+          "prompt_tokens": 6692,
+          "completion_tokens": 10525,
+          "total_tokens": 17217,
+          "missing_usage": 0,
+          "errors": 0
+        }
+      },
+      {
+        "family": "long",
+        "status": "not_detected_within_budget",
+        "observations": 4,
+        "failures": 0,
+        "looks": [
+          {
+            "n": 4,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.004,
+            "alarm": false
+          }
+        ],
+        "null_failure_ceiling": 0.1833028262131544,
+        "cost": {
+          "requests": 4,
+          "prompt_tokens": 32104,
+          "completion_tokens": 16,
+          "total_tokens": 32120,
+          "missing_usage": 0,
+          "errors": 0
+        }
+      }
+    ],
+    "cost": {
+      "requests": 68,
+      "prompt_tokens": 38796,
+      "completion_tokens": 10541,
+      "total_tokens": 49337,
+      "missing_usage": 0,
+      "errors": 0
+    }
+  },
+  {
+    "trial": {
+      "id": "trial_18",
+      "condition": "normal",
+      "repeat": 9
+    },
+    "seed": 2026112524,
+    "alarm": false,
+    "status": "not_detected_within_budget",
+    "families": [
+      {
+        "family": "short",
+        "status": "not_detected_within_budget",
+        "observations": 64,
+        "failures": 0,
+        "looks": [
+          {
+            "n": 8,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0002,
+            "alarm": false
+          },
+          {
+            "n": 16,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0003,
+            "alarm": false
+          },
+          {
+            "n": 32,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0005,
+            "alarm": false
+          },
+          {
+            "n": 64,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.003,
+            "alarm": false
+          }
+        ],
+        "null_failure_ceiling": 0.06366523874470892,
+        "cost": {
+          "requests": 64,
+          "prompt_tokens": 6645,
+          "completion_tokens": 9807,
+          "total_tokens": 16452,
+          "missing_usage": 0,
+          "errors": 0
+        }
+      },
+      {
+        "family": "long",
+        "status": "not_detected_within_budget",
+        "observations": 4,
+        "failures": 1,
+        "looks": [
+          {
+            "n": 4,
+            "failures": 1,
+            "p_value": 0.5551186388895335,
+            "alpha": 0.004,
+            "alarm": false
+          }
+        ],
+        "null_failure_ceiling": 0.1833028262131544,
+        "cost": {
+          "requests": 4,
+          "prompt_tokens": 32104,
+          "completion_tokens": 15,
+          "total_tokens": 32119,
+          "missing_usage": 0,
+          "errors": 0
+        }
+      }
+    ],
+    "cost": {
+      "requests": 68,
+      "prompt_tokens": 38749,
+      "completion_tokens": 9822,
+      "total_tokens": 48571,
+      "missing_usage": 0,
+      "errors": 0
+    }
+  },
+  {
+    "trial": {
+      "id": "trial_19",
+      "condition": "mix20",
+      "repeat": 2
+    },
+    "seed": 2026112525,
+    "alarm": true,
+    "status": "delivery_anomaly",
+    "families": [
+      {
+        "family": "short",
+        "status": "delivery_anomaly",
+        "observations": 64,
+        "failures": 13,
+        "looks": [
+          {
+            "n": 8,
+            "failures": 2,
+            "p_value": 0.0878144417828652,
+            "alpha": 0.0002,
+            "alarm": false
+          },
+          {
+            "n": 16,
+            "failures": 3,
+            "p_value": 0.07754656188359621,
+            "alpha": 0.0003,
+            "alarm": false
+          },
+          {
+            "n": 32,
+            "failures": 7,
+            "p_value": 0.0034662356646546584,
+            "alpha": 0.0005,
+            "alarm": false
+          },
+          {
+            "n": 64,
+            "failures": 13,
+            "p_value": 0.00017068911789252408,
+            "alpha": 0.003,
+            "alarm": true
+          }
+        ],
+        "null_failure_ceiling": 0.06366523874470892,
+        "cost": {
+          "requests": 64,
+          "prompt_tokens": 6728,
+          "completion_tokens": 10844,
+          "total_tokens": 17572,
+          "missing_usage": 0,
+          "errors": 0
+        }
+      },
+      {
+        "family": "long",
+        "status": "not_run_after_alarm",
+        "observations": 0
+      }
+    ],
+    "cost": {
+      "requests": 64,
+      "prompt_tokens": 6728,
+      "completion_tokens": 10844,
+      "total_tokens": 17572,
+      "missing_usage": 0,
+      "errors": 0
+    }
+  },
+  {
+    "trial": {
+      "id": "trial_20",
+      "condition": "swap",
+      "repeat": 2
+    },
+    "seed": 2026112526,
+    "alarm": true,
+    "status": "delivery_anomaly",
+    "families": [
+      {
+        "family": "short",
+        "status": "delivery_anomaly",
+        "observations": 8,
+        "failures": 8,
+        "looks": [
+          {
+            "n": 8,
+            "failures": 8,
+            "p_value": 2.69910000605071e-10,
+            "alpha": 0.0002,
+            "alarm": true
+          }
+        ],
+        "null_failure_ceiling": 0.06366523874470892,
+        "cost": {
+          "requests": 8,
+          "prompt_tokens": 882,
+          "completion_tokens": 2048,
+          "total_tokens": 2930,
+          "missing_usage": 0,
+          "errors": 0
+        }
+      },
+      {
+        "family": "long",
+        "status": "not_run_after_alarm",
+        "observations": 0
+      }
+    ],
+    "cost": {
+      "requests": 8,
+      "prompt_tokens": 882,
+      "completion_tokens": 2048,
+      "total_tokens": 2930,
+      "missing_usage": 0,
+      "errors": 0
+    }
+  },
+  {
+    "trial": {
+      "id": "trial_21",
+      "condition": "tail32000",
+      "repeat": 2
+    },
+    "seed": 2026112527,
+    "alarm": true,
+    "status": "delivery_anomaly",
+    "families": [
+      {
+        "family": "short",
+        "status": "not_detected_within_budget",
+        "observations": 64,
+        "failures": 0,
+        "looks": [
+          {
+            "n": 8,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0002,
+            "alarm": false
+          },
+          {
+            "n": 16,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0003,
+            "alarm": false
+          },
+          {
+            "n": 32,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.0005,
+            "alarm": false
+          },
+          {
+            "n": 64,
+            "failures": 0,
+            "p_value": 1.0,
+            "alpha": 0.003,
+            "alarm": false
+          }
+        ],
+        "null_failure_ceiling": 0.06366523874470892,
+        "cost": {
+          "requests": 64,
+          "prompt_tokens": 6652,
+          "completion_tokens": 9552,
+          "total_tokens": 16204,
+          "missing_usage": 0,
+          "errors": 0
+        }
+      },
+      {
+        "family": "long",
+        "status": "delivery_anomaly",
+        "observations": 4,
+        "failures": 4,
+        "looks": [
+          {
+            "n": 4,
+            "failures": 4,
+            "p_value": 0.00112895503377291,
+            "alpha": 0.004,
+            "alarm": true
+          }
+        ],
+        "null_failure_ceiling": 0.1833028262131544,
+        "cost": {
+          "requests": 4,
+          "prompt_tokens": 28334,
+          "completion_tokens": 12,
+          "total_tokens": 28346,
+          "missing_usage": 0,
+          "errors": 0
+        }
+      }
+    ],
+    "cost": {
+      "requests": 68,
+      "prompt_tokens": 34986,
+      "completion_tokens": 9564,
+      "total_tokens": 44550,
+      "missing_usage": 0,
+      "errors": 0
+    }
+  }
+]

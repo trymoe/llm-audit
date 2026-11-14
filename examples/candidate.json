@@ -1,0 +1,10 @@
+{
+  "candidate": {
+    "base_url": "https://api.example.com/v1",
+    "model": "your-candidate-model",
+    "api_key_env": "AUDIT_CANDIDATE_KEY"
+  },
+  "seed": 2026111402,
+  "concurrency": 8,
+  "max_requests": 96
+}

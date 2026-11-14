@@ -1,0 +1,563 @@
+{
+  "groups": [
+    {
+      "method": "calibrated_adaptive",
+      "condition": "normal",
+      "audits": 10,
+      "alarms": 0,
+      "status_counts": {
+        "not_detected_within_budget": 10
+      },
+      "binomial_95_interval": [
+        0.0,
+        0.3084971078187608
+      ],
+      "cost_total": {
+        "requests": 680,
+        "prompt_tokens": 371235,
+        "completion_tokens": 94304,
+        "total_tokens": 465539,
+        "missing_usage": 3,
+        "errors": 3
+      },
+      "mean_cost": {
+        "requests": 68.0,
+        "prompt_tokens": 37123.5,
+        "completion_tokens": 9430.4,
+        "total_tokens": 46553.9,
+        "missing_usage": 0.3,
+        "errors": 0.3
+      },
+      "alarms_remaining_if_errors_correct": 0,
+      "identity_alarms_at_01": null
+    },
+    {
+      "method": "calibrated_adaptive",
+      "condition": "swap",
+      "audits": 3,
+      "alarms": 3,
+      "status_counts": {
+        "delivery_anomaly": 3
+      },
+      "binomial_95_interval": [
+        0.2924017738212866,
+        1.0
+      ],
+      "cost_total": {
+        "requests": 24,
+        "prompt_tokens": 2645,
+        "completion_tokens": 6144,
+        "total_tokens": 8789,
+        "missing_usage": 0,
+        "errors": 0
+      },
+      "mean_cost": {
+        "requests": 8.0,
+        "prompt_tokens": 881.6666666666666,
+        "completion_tokens": 2048.0,
+        "total_tokens": 2929.6666666666665,
+        "missing_usage": 0.0,
+        "errors": 0.0
+      },
+      "alarms_remaining_if_errors_correct": 3,
+      "identity_alarms_at_01": null
+    },
+    {
+      "method": "calibrated_adaptive",
+      "condition": "mix20",
+      "audits": 3,
+      "alarms": 2,
+      "status_counts": {
+        "delivery_anomaly": 2,
+        "not_detected_within_budget": 1
+      },
+      "binomial_95_interval": [
+        0.09429932405024609,
+        0.9915962413403874
+      ],
+      "cost_total": {
+        "requests": 196,
+        "prompt_tokens": 52225,
+        "completion_tokens": 32567,
+        "total_tokens": 84792,
+        "missing_usage": 0,
+        "errors": 0
+      },
+      "mean_cost": {
+        "requests": 65.33333333333333,
+        "prompt_tokens": 17408.333333333332,
+        "completion_tokens": 10855.666666666666,
+        "total_tokens": 28264.0,
+        "missing_usage": 0.0,
+        "errors": 0.0
+      },
+      "alarms_remaining_if_errors_correct": 2,
+      "identity_alarms_at_01": null
+    },
+    {
+      "method": "calibrated_adaptive",
+      "condition": "drop20",
+      "audits": 3,
+      "alarms": 3,
+      "status_counts": {
+        "delivery_anomaly": 3
+      },
+      "binomial_95_interval": [
+        0.2924017738212866,
+        1.0
+      ],
+      "cost_total": {
+        "requests": 160,
+        "prompt_tokens": 13773,
+        "completion_tokens": 22876,
+        "total_tokens": 36649,
+        "missing_usage": 13,
+        "errors": 13
+      },
+      "mean_cost": {
+        "requests": 53.333333333333336,
+        "prompt_tokens": 4591.0,
+        "completion_tokens": 7625.333333333333,
+        "total_tokens": 12216.333333333334,
+        "missing_usage": 4.333333333333333,
+        "errors": 4.333333333333333
+      },
+      "alarms_remaining_if_errors_correct": 1,
+      "identity_alarms_at_01": null
+    },
+    {
+      "method": "calibrated_adaptive",
+      "condition": "tail32000",
+      "audits": 3,
+      "alarms": 3,
+      "status_counts": {
+        "delivery_anomaly": 3
+      },
+      "binomial_95_interval": [
+        0.2924017738212866,
+        1.0
+      ],
+      "cost_total": {
+        "requests": 204,
+        "prompt_tokens": 104911,
+        "completion_tokens": 29212,
+        "total_tokens": 134123,
+        "missing_usage": 0,
+        "errors": 0
+      },
+      "mean_cost": {
+        "requests": 68.0,
+        "prompt_tokens": 34970.333333333336,
+        "completion_tokens": 9737.333333333334,
+        "total_tokens": 44707.666666666664,
+        "missing_usage": 0.0,
+        "errors": 0.0
+      },
+      "alarms_remaining_if_errors_correct": 3,
+      "identity_alarms_at_01": null
+    },
+    {
+      "method": "kbf",
+      "condition": "normal",
+      "audits": 10,
+      "alarms": 0,
+      "status_counts": {
+        "SAME": 10
+      },
+      "binomial_95_interval": [
+        0.0,
+        0.3084971078187608
+      ],
+      "cost_total": {
+        "requests": 384,
+        "intervened": 0,
+        "prompt_tokens": 98650,
+        "completion_tokens": 20002,
+        "total_tokens": 118652,
+        "missing_usage": 4,
+        "errors": 4
+      },
+      "mean_cost": {
+        "requests": 38.4,
+        "intervened": 0.0,
+        "prompt_tokens": 9865.0,
+        "completion_tokens": 2000.2,
+        "total_tokens": 11865.2,
+        "missing_usage": 0.4,
+        "errors": 0.4
+      },
+      "alarms_remaining_if_errors_correct": null,
+      "identity_alarms_at_01": 0
+    },
+    {
+      "method": "kbf",
+      "condition": "swap",
+      "audits": 3,
+      "alarms": 3,
+      "status_counts": {
+        "DIFF": 3
+      },
+      "binomial_95_interval": [
+        0.2924017738212866,
+        1.0
+      ],
+      "cost_total": {
+        "requests": 114,
+        "intervened": 114,
+        "prompt_tokens": 31341,
+        "completion_tokens": 7778,
+        "total_tokens": 39119,
+        "missing_usage": 0,
+        "errors": 0
+      },
+      "mean_cost": {
+        "requests": 38.0,
+        "intervened": 38.0,
+        "prompt_tokens": 10447.0,
+        "completion_tokens": 2592.6666666666665,
+        "total_tokens": 13039.666666666666,
+        "missing_usage": 0.0,
+        "errors": 0.0
+      },
+      "alarms_remaining_if_errors_correct": null,
+      "identity_alarms_at_01": 3
+    },
+    {
+      "method": "kbf",
+      "condition": "mix20",
+      "audits": 3,
+      "alarms": 2,
+      "status_counts": {
+        "DIFF": 2,
+        "SAME": 1
+      },
+      "binomial_95_interval": [
+        0.09429932405024609,
+        0.9915962413403874
+      ],
+      "cost_total": {
+        "requests": 115,
+        "intervened": 22,
+        "prompt_tokens": 29914,
+        "completion_tokens": 6359,
+        "total_tokens": 36273,
+        "missing_usage": 1,
+        "errors": 1
+      },
+      "mean_cost": {
+        "requests": 38.333333333333336,
+        "intervened": 7.333333333333333,
+        "prompt_tokens": 9971.333333333334,
+        "completion_tokens": 2119.6666666666665,
+        "total_tokens": 12091.0,
+        "missing_usage": 0.3333333333333333,
+        "errors": 0.3333333333333333
+      },
+      "alarms_remaining_if_errors_correct": null,
+      "identity_alarms_at_01": 0
+    },
+    {
+      "method": "kbf",
+      "condition": "drop20",
+      "audits": 3,
+      "alarms": 0,
+      "status_counts": {
+        "SAME": 3
+      },
+      "binomial_95_interval": [
+        0.0,
+        0.7075982261787134
+      ],
+      "cost_total": {
+        "requests": 114,
+        "intervened": 19,
+        "prompt_tokens": 27466,
+        "completion_tokens": 6500,
+        "total_tokens": 33966,
+        "missing_usage": 0,
+        "errors": 0
+      },
+      "mean_cost": {
+        "requests": 38.0,
+        "intervened": 6.333333333333333,
+        "prompt_tokens": 9155.333333333334,
+        "completion_tokens": 2166.6666666666665,
+        "total_tokens": 11322.0,
+        "missing_usage": 0.0,
+        "errors": 0.0
+      },
+      "alarms_remaining_if_errors_correct": null,
+      "identity_alarms_at_01": 0
+    },
+    {
+      "method": "kbf",
+      "condition": "tail32000",
+      "audits": 3,
+      "alarms": 0,
+      "status_counts": {
+        "SAME": 3
+      },
+      "binomial_95_interval": [
+        0.0,
+        0.7075982261787134
+      ],
+      "cost_total": {
+        "requests": 114,
+        "intervened": 0,
+        "prompt_tokens": 29595,
+        "completion_tokens": 6041,
+        "total_tokens": 35636,
+        "missing_usage": 0,
+        "errors": 0
+      },
+      "mean_cost": {
+        "requests": 38.0,
+        "intervened": 0.0,
+        "prompt_tokens": 9865.0,
+        "completion_tokens": 2013.6666666666667,
+        "total_tokens": 11878.666666666666,
+        "missing_usage": 0.0,
+        "errors": 0.0
+      },
+      "alarms_remaining_if_errors_correct": null,
+      "identity_alarms_at_01": 0
+    },
+    {
+      "method": "relaycheck",
+      "condition": "normal",
+      "audits": 10,
+      "alarms": 0,
+      "status_counts": {
+        "fingerprint:pass;context:pass;identity_group:warn": 4,
+        "fingerprint:pass;context:pass;identity_group:pass": 5,
+        "fingerprint:pass;context:warn;identity_group:pass": 1
+      },
+      "binomial_95_interval": [
+        0.0,
+        0.3084971078187608
+      ],
+      "cost_total": {
+        "requests": 1890,
+        "intervened": 0,
+        "prompt_tokens": 408757,
+        "completion_tokens": 3414,
+        "total_tokens": 412171,
+        "missing_usage": 21,
+        "errors": 21
+      },
+      "mean_cost": {
+        "requests": 189.0,
+        "intervened": 0.0,
+        "prompt_tokens": 40875.7,
+        "completion_tokens": 341.4,
+        "total_tokens": 41217.1,
+        "missing_usage": 2.1,
+        "errors": 2.1
+      },
+      "alarms_remaining_if_errors_correct": null,
+      "identity_alarms_at_01": 0
+    },
+    {
+      "method": "relaycheck",
+      "condition": "swap",
+      "audits": 3,
+      "alarms": 3,
+      "status_counts": {
+        "fingerprint:fail;context:pass;identity_group:fail": 3
+      },
+      "binomial_95_interval": [
+        0.2924017738212866,
+        1.0
+      ],
+      "cost_total": {
+        "requests": 567,
+        "intervened": 567,
+        "prompt_tokens": 144151,
+        "completion_tokens": 973,
+        "total_tokens": 145124,
+        "missing_usage": 0,
+        "errors": 0
+      },
+      "mean_cost": {
+        "requests": 189.0,
+        "intervened": 189.0,
+        "prompt_tokens": 48050.333333333336,
+        "completion_tokens": 324.3333333333333,
+        "total_tokens": 48374.666666666664,
+        "missing_usage": 0.0,
+        "errors": 0.0
+      },
+      "alarms_remaining_if_errors_correct": null,
+      "identity_alarms_at_01": 3
+    },
+    {
+      "method": "relaycheck",
+      "condition": "mix20",
+      "audits": 3,
+      "alarms": 0,
+      "status_counts": {
+        "fingerprint:pass;context:pass;identity_group:pass": 1,
+        "fingerprint:pass;context:pass;identity_group:warn": 2
+      },
+      "binomial_95_interval": [
+        0.0,
+        0.7075982261787134
+      ],
+      "cost_total": {
+        "requests": 567,
+        "intervened": 119,
+        "prompt_tokens": 141092,
+        "completion_tokens": 1067,
+        "total_tokens": 142159,
+        "missing_usage": 0,
+        "errors": 0
+      },
+      "mean_cost": {
+        "requests": 189.0,
+        "intervened": 39.666666666666664,
+        "prompt_tokens": 47030.666666666664,
+        "completion_tokens": 355.6666666666667,
+        "total_tokens": 47386.333333333336,
+        "missing_usage": 0.0,
+        "errors": 0.0
+      },
+      "alarms_remaining_if_errors_correct": null,
+      "identity_alarms_at_01": 0
+    },
+    {
+      "method": "relaycheck",
+      "condition": "drop20",
+      "audits": 3,
+      "alarms": 0,
+      "status_counts": {
+        "fingerprint:pass;context:pass;identity_group:pass": 2,
+        "fingerprint:pass;context:warn;identity_group:warn": 1
+      },
+      "binomial_95_interval": [
+        0.0,
+        0.7075982261787134
+      ],
+      "cost_total": {
+        "requests": 567,
+        "intervened": 1,
+        "prompt_tokens": 122378,
+        "completion_tokens": 1016,
+        "total_tokens": 123394,
+        "missing_usage": 0,
+        "errors": 0
+      },
+      "mean_cost": {
+        "requests": 189.0,
+        "intervened": 0.3333333333333333,
+        "prompt_tokens": 40792.666666666664,
+        "completion_tokens": 338.6666666666667,
+        "total_tokens": 41131.333333333336,
+        "missing_usage": 0.0,
+        "errors": 0.0
+      },
+      "alarms_remaining_if_errors_correct": null,
+      "identity_alarms_at_01": 0
+    },
+    {
+      "method": "relaycheck",
+      "condition": "tail32000",
+      "audits": 3,
+      "alarms": 3,
+      "status_counts": {
+        "fingerprint:pass;context:fail;identity_group:pass": 2,
+        "fingerprint:pass;context:fail;identity_group:warn": 1
+      },
+      "binomial_95_interval": [
+        0.2924017738212866,
+        1.0
+      ],
+      "cost_total": {
+        "requests": 570,
+        "intervened": 6,
+        "prompt_tokens": 73781,
+        "completion_tokens": 1032,
+        "total_tokens": 74813,
+        "missing_usage": 8,
+        "errors": 8
+      },
+      "mean_cost": {
+        "requests": 190.0,
+        "intervened": 2.0,
+        "prompt_tokens": 24593.666666666668,
+        "completion_tokens": 344.0,
+        "total_tokens": 24937.666666666668,
+        "missing_usage": 2.6666666666666665,
+        "errors": 2.6666666666666665
+      },
+      "alarms_remaining_if_errors_correct": null,
+      "identity_alarms_at_01": 0
+    }
+  ],
+  "preparation": {
+    "calibrated_discovery": {
+      "requests": 128,
+      "prompt_tokens": 80569,
+      "completion_tokens": 10874,
+      "total_tokens": 91443,
+      "missing_usage": 0,
+      "errors": 0
+    },
+    "calibrated_reference": {
+      "requests": 576,
+      "prompt_tokens": 557871,
+      "completion_tokens": 76525,
+      "total_tokens": 634396,
+      "missing_usage": 9,
+      "errors": 9
+    },
+    "kbf_reference": {
+      "requests": 179,
+      "intervened": 0,
+      "prompt_tokens": 45436,
+      "completion_tokens": 9265,
+      "total_tokens": 54701,
+      "missing_usage": 6,
+      "errors": 6
+    },
+    "relaycheck_reference": {
+      "requests": 1142,
+      "intervened": 0,
+      "prompt_tokens": 33144,
+      "completion_tokens": 1932,
+      "total_tokens": 35076,
+      "missing_usage": 12,
+      "errors": 12
+    },
+    "tuzi_preflight": {
+      "requests": 7,
+      "prompt_tokens": 8558,
+      "completion_tokens": 1004,
+      "total_tokens": 9562,
+      "missing_usage": 1,
+      "errors": 1
+    },
+    "aborted_autodl_study": {
+      "requests": 4983,
+      "intervened": 694,
+      "prompt_tokens": 2044825,
+      "completion_tokens": 424838,
+      "total_tokens": 2469663,
+      "missing_usage": 18,
+      "errors": 18
+    }
+  },
+  "gateway_cost": {
+    "requests": 8163,
+    "intervened": 951,
+    "prompt_tokens": 2288365,
+    "completion_tokens": 327007,
+    "total_tokens": 2615372,
+    "missing_usage": 77,
+    "errors": 77
+  },
+  "gateway_error_types": {
+    "transport_result_unknown": 77
+  },
+  "schema_version": 1,
+  "scope": "Descriptive comparison with different native hypotheses and thresholds. No universal power, false-alarm, provider misconduct or model-identity claim."
+}
