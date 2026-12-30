@@ -4,8 +4,9 @@ import math
 import re
 from pathlib import Path
 
-from .calibrated import cost_of, make_probe, reject, score, source_hashes
+from .calibrated import cost_of, make_probe, reject, score_task, source_hashes
 from .core import digest_file
+from .probes import independent_varied_answer
 from .profile import validate_profile
 
 
@@ -31,10 +32,14 @@ def independent_answer(prompt, family):
 
 def check_row(task, row):
     require(task["prompt_sha256"] == hashlib.sha256(task["prompt"].encode()).hexdigest(), "invalid planned prompt digest")
-    require(task["expected"] == independent_answer(task["prompt"], task["family"]), "invalid expected answer")
+    try:
+        expected = independent_varied_answer(task) if "spec" in task else independent_answer(task["prompt"], task["family"])
+    except (KeyError, TypeError, ValueError, StopIteration):
+        expected = None
+    require(task["expected"] == expected, "invalid expected answer")
     for name in ("task_id", "prompt_sha256", "expected"):
         require(row[name] == task["id" if name == "task_id" else name], f"record does not match planned {name}")
-    require(row["correct"] == score(row["response"], row["expected"]), "stored score differs from response")
+    require(row["correct"] == score_task(row["response"], task), "stored score differs from response")
 
 
 def evaluate_rows(rows, ceiling, schedule):
@@ -82,7 +87,7 @@ def replay_audit(directory):
         tasks = plan["tasks"][family]
         require(len(tasks) == profile[family + "_looks"][-1][0], "planned task count changed")
         for i, task in enumerate(tasks):
-            require(task == make_probe(plan["seed"], i, family, profile["bundle"]), "planned task changed")
+            require(task == make_probe(plan["seed"], i, family, profile["bundle"], profile["probe_set"]), "planned task changed")
         if alarm:
             require(not rows and result["status"] == "not_run_after_alarm", "requests were recorded after an alarm")
             continue

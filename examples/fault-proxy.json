@@ -1,0 +1,25 @@
+{
+  "upstream": {
+    "base_url": "https://api.example.com/v1",
+    "api_key_env": "AUDIT_UPSTREAM_KEY",
+    "timeout": 60
+  },
+  "host": "127.0.0.1",
+  "port": 8787,
+  "seed": 2026123001,
+  "condition_name": "evade_classic_regex",
+  "log_path": "runs/proxy-events.jsonl",
+  "fault": {
+    "kind": "probe_evade",
+    "patterns": [
+      "Start with \\d+\\. In exactly this order:",
+      "trees beside its river\\.",
+      "Return a JSON array containing only the value stored for entry_\\d+\\."
+    ],
+    "fallback": {
+      "kind": "swap",
+      "substitute_model": "your-substitute-model",
+      "mask_response_model": true
+    }
+  }
+}

@@ -1,7 +1,7 @@
 import copy
 import math
 
-from .calibrated import CALIBRATION_ERROR, MARGIN, METHOD, SHORT_LOOKS, upper_failure_probability, validate_parameters
+from .calibrated import CALIBRATION_ERROR, MARGIN, METHOD, PROBE_SETS, SHORT_LOOKS, upper_failure_probability, validate_parameters
 
 
 ADAPTIVE_METHOD = "calibration_selected_sample_size_v1"
@@ -42,6 +42,8 @@ def validate_profile(profile):
         raise ValueError("profile short look schedule was changed")
     if type(profile.get("seed")) is not int or type(profile.get("bundle")) is not int or not 1 <= profile["bundle"] <= 16:
         raise ValueError("profile seed or task configuration is invalid")
+    if profile.get("probe_set") not in PROBE_SETS:
+        raise ValueError("profile probe set is invalid")
     if set(profile.get("families", {})) != {"short", "long"}:
         raise ValueError("profile requires both task families")
     for family in profile["families"].values():

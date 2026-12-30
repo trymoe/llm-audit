@@ -11,6 +11,7 @@ from scipy.stats import beta, binom
 
 from .core import digest_file, parse_answer
 from .endpoint import Endpoint
+from .probes import VARIED_PROBE_SET, make_varied_probe, score_varied
 
 
 METHOD = "calibrated_request_failure_v1"
@@ -18,16 +19,21 @@ CALIBRATION_ERROR = 0.001
 MARGIN = 0.02
 SHORT_LOOKS = ((8, 0.0002), (16, 0.0003), (32, 0.0005), (64, 0.003))
 LONG_LOOKS = ((3, 0.004),)
+PROBE_SETS = ("classic", VARIED_PROBE_SET)
 
 
 def source_hashes():
     root = Path(__file__).parent
-    return {name: digest_file(root / name) for name in ("calibrated.py", "core.py", "endpoint.py", "profile.py")}
+    return {name: digest_file(root / name) for name in ("calibrated.py", "core.py", "endpoint.py", "probes.py", "profile.py")}
 
 
-def make_probe(seed, index, family, bundle=13):
+def make_probe(seed, index, family, bundle=13, probe_set="classic"):
     if family not in ("short", "long") or type(bundle) is not int or not 1 <= bundle <= 16:
         raise ValueError("invalid probe configuration")
+    if probe_set == VARIED_PROBE_SET:
+        return make_varied_probe(seed, index, family, bundle)
+    if probe_set != "classic":
+        raise ValueError("unknown probe set")
     rng = random.Random(f"{seed}:{index}:{family}")
     key = "entry_" + str(rng.randrange(100000, 999999))
     value = rng.randrange(100000, 999999)
@@ -80,6 +86,10 @@ def score(response, expected):
     return int(isinstance(values, list) and all(type(value) is int for value in values) and values == expected)
 
 
+def score_task(response, task):
+    return score_varied(response, task) if "answer_format" in task else score(response, task["expected"])
+
+
 def upper_failure_probability(failures, observations, delta=CALIBRATION_ERROR):
     if type(failures) is not int or type(observations) is not int or not 0 <= failures <= observations or observations < 1 or not 0 < delta < 1:
         raise ValueError("invalid calibration observations or error budget")
@@ -109,7 +119,7 @@ def collect(endpoint, tasks, path, parameters, concurrency=8):
     def request(task):
         response = endpoint.complete(task["prompt"], parameters, 60)
         return {"task_id": task["id"], "prompt_sha256": task["prompt_sha256"], "expected": task["expected"],
-                "response": response, "correct": score(response, task["expected"])}
+                "response": response, "correct": score_task(response, task)}
     rows = []
     with ThreadPoolExecutor(max_workers=concurrency) as pool, path.open("a") as handle:
         for row in pool.map(request, tasks):
@@ -147,6 +157,8 @@ def validate_configuration(configuration, endpoint_name):
     bundle = configuration.get("bundle", 13)
     if type(bundle) is not int or not 1 <= bundle <= 16:
         raise ValueError("bundle must be an integer from 1 to 16")
+    if configuration.get("probe_set", "classic") not in PROBE_SETS:
+        raise ValueError("probe_set must be one of: " + ", ".join(PROBE_SETS))
 
 
 def calibrate(configuration, destination):
@@ -154,6 +166,7 @@ def calibrate(configuration, destination):
     endpoint = Endpoint(configuration["reference"])
     seed = configuration.get("seed", 2026111401)
     bundle = configuration.get("bundle", 13)
+    probe_set = configuration.get("probe_set", "classic")
     counts = configuration.get("calibration_counts", {"short": 512, "long": 64})
     if not isinstance(counts, dict) or counts.keys() != {"short", "long"} or any(type(n) is not int or not 1 <= n <= 10000 for n in counts.values()):
         raise ValueError("invalid calibration counts")
@@ -162,8 +175,8 @@ def calibrate(configuration, destination):
     if sum(counts.values()) > configuration.get("max_requests", 576):
         raise ValueError("calibration exceeds max_requests")
     destination.mkdir(parents=True, exist_ok=False)
-    tasks = [make_probe(seed, index, family, bundle) for family, n in counts.items() for index in range(n)]
-    plan = {"created_at": datetime.now(timezone.utc).isoformat(), "method": METHOD, "seed": seed, "bundle": bundle,
+    tasks = [make_probe(seed, index, family, bundle, probe_set) for family, n in counts.items() for index in range(n)]
+    plan = {"created_at": datetime.now(timezone.utc).isoformat(), "method": METHOD, "seed": seed, "bundle": bundle, "probe_set": probe_set,
             "reference": endpoint.metadata(), "parameters": parameters, "tasks": tasks, "source_sha256": digest_file(__file__), "sources": source_hashes(),
             "calibration_delta_per_family": CALIBRATION_ERROR, "margin": MARGIN, "short_looks": SHORT_LOOKS, "long_looks": LONG_LOOKS}
     write_new(destination / "plan.json", plan)
@@ -181,7 +194,7 @@ def calibrate(configuration, destination):
         upper = upper_failure_probability(failures, len(family_rows))
         profiles[family] = {"observations": len(family_rows), "failures": failures, "reference_failure_upper": upper,
                             "null_failure_ceiling": min(1.0, upper + MARGIN), "cost": cost_of(family_rows)}
-    profile = {"method": METHOD, "created_at": datetime.now(timezone.utc).isoformat(), "bundle": bundle, "seed": seed,
+    profile = {"method": METHOD, "created_at": datetime.now(timezone.utc).isoformat(), "bundle": bundle, "probe_set": probe_set, "seed": seed,
                "parameters": parameters, "reference": endpoint.metadata(), "families": profiles, "margin": MARGIN,
                "alpha_per_audit": 0.01, "calibration_delta_total": 0.002, "online_alpha_total": 0.008,
                "short_looks": SHORT_LOOKS, "long_looks": LONG_LOOKS, "cost": cost_of(all_rows),
@@ -207,8 +220,10 @@ def audit(configuration, profile, destination):
         raise ValueError("audit exceeds max_requests")
     if configuration.get("parameters", profile["parameters"]) != profile["parameters"]:
         raise ValueError("audit parameters must match calibration")
+    if configuration.get("probe_set", profile["probe_set"]) != profile["probe_set"]:
+        raise ValueError("audit probe set must match calibration")
     destination.mkdir(parents=True, exist_ok=False)
-    tasks = {family: [make_probe(seed, index, family, profile["bundle"]) for index in range(int(profile[family + "_looks"][-1][0]))]
+    tasks = {family: [make_probe(seed, index, family, profile["bundle"], profile["probe_set"]) for index in range(int(profile[family + "_looks"][-1][0]))]
              for family in ("short", "long")}
     plan = {"created_at": datetime.now(timezone.utc).isoformat(), "method": METHOD, "seed": seed,
             "candidate": endpoint.metadata(), "profile": profile, "tasks": tasks, "parameters": profile["parameters"]}

@@ -55,7 +55,7 @@ class Endpoint:
         return {"base_url": self.base_url, "requested_model": self.model}
 
     def request(self, route, payload=None, timeout=60):
-        headers = {"Content-Type": "application/json", "User-Agent": "TryMoe-LLM-Audit/0.1"}
+        headers = {"Content-Type": "application/json", "User-Agent": "TryMoe-LLM-Audit/0.2"}
         if self._key:
             headers["Authorization"] = "Bearer " + self._key
         body = json.dumps(payload).encode() if payload is not None else None

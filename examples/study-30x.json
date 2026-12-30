@@ -1,0 +1,36 @@
+{
+  "upstream": {
+    "base_url": "https://api.example.com/v1",
+    "api_key_env": "AUDIT_UPSTREAM_KEY",
+    "timeout": 60
+  },
+  "reference_model": "your-reference-model",
+  "seed": 2026123001,
+  "probe_set": "varied-v1",
+  "bundle": 13,
+  "calibration_counts": {"short": 512, "long": 64},
+  "parameters": {"max_tokens": 256, "temperature": 0},
+  "concurrency": 8,
+  "max_requests_per_audit": 96,
+  "conditions": [
+    {"name": "normal", "repeats": 30, "fault": {"kind": "normal"}},
+    {"name": "swap", "repeats": 30, "fault": {"kind": "swap", "substitute_model": "your-substitute-model"}},
+    {"name": "mix20", "repeats": 30, "fault": {"kind": "mix", "substitute_model": "your-substitute-model", "rate": 0.2}},
+    {"name": "drop20", "repeats": 30, "fault": {"kind": "drop_prefix", "rate": 0.2, "fraction": 0.5, "min_chars": 200}},
+    {"name": "tail32000", "repeats": 30, "fault": {"kind": "tail_truncate", "keep_chars": 32000}},
+    {"name": "cap_tokens_64", "repeats": 30, "fault": {"kind": "cap_tokens", "max_tokens": 64}},
+    {
+      "name": "evade_classic_regex",
+      "repeats": 30,
+      "fault": {
+        "kind": "probe_evade",
+        "patterns": [
+          "Start with \\d+\\. In exactly this order:",
+          "trees beside its river\\.",
+          "Return a JSON array containing only the value stored for entry_\\d+\\."
+        ],
+        "fallback": {"kind": "swap", "substitute_model": "your-substitute-model"}
+      }
+    }
+  ]
+}
